@@ -1,5 +1,5 @@
 type RowItemProps = {
-  number?: number;
+  number: number | null; // Allow null for empty slots
 };
 
 export function RowItem({ number }: RowItemProps) {
@@ -13,7 +13,7 @@ export function RowItem({ number }: RowItemProps) {
         bg-pink-400
         ${number ?? "opacity-75"}`}
     >
-      {number}
+      {number ?? ""}
     </div>
   );
 }
