@@ -1,5 +1,5 @@
 import { Card } from "../ui/Card";
-import { RowItem } from "./rowItem";
+import { RowItem } from "./RowItem";
 
 type RowProps = {
   numbers: number[];

@@ -1,7 +1,7 @@
 "use client";
 
 import { NumbersCard } from "@/components/board/NumbersCard";
-import { Row } from "@/components/rows/row";
+import { Row } from "@/components/chosenNumbersRows/Rows";
 
 export default function GamePage() {
   return (
