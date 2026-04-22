@@ -1,6 +1,6 @@
 "use client";
 
-import { useBoardStore } from "@/store/bordStore";
+import { useBoardStore } from "@/store/boardStore";
 import { NumberButton } from "./NumberButton";
 import { Card } from "../ui/Card";
 

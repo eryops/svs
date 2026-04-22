@@ -1,4 +1,4 @@
-import { useBoardStore } from "@/store/bordStore";
+import { useBoardStore } from "@/store/boardStore";
 import { Row } from "./Row";
 
 export function RowList() {
