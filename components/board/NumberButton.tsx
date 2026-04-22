@@ -18,11 +18,9 @@ export function NumberButton({
       className={`
         flex items-center justify-center text-black
         w-10 h-10 rounded-full
-        transition-colors 
-        cursor-pointer
-        border-2
+        transition-colors border-2
         ${isSelected ? "bg-pink-400 border-pink-300" : "bg-pink-500"}
-        ${isDisabled ? "opacity-40 cursor-not-allowed" : "hover:bg-pink-300"}
+        ${isDisabled ? "opacity-40 cursor-not-allowed" : "hover:bg-pink-300 cursor-pointer"}
       `}
       aria-pressed={isSelected}
     >
