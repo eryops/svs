@@ -1,15 +1,18 @@
 "use client";
 
+import { useBoardStore } from "@/store/bordStore";
 import { NumberButton } from "./NumberButton";
 
 export function NumbersCard() {
-  const selected = [];
   const numbers = Array.from({ length: 50 }, (_, i) => i + 1);
+
+  const selected = useBoardStore((state) => state.selectedNumbers);
+  const toggleNumber = useBoardStore((state) => state.toggleNumber);
 
   return (
     <div className="grid grid-cols-10 gap-2 bg-mauve-900 rounded-lg p-4">
       {numbers.map((number) => {
-        const isSelected = false;
+        const isSelected = selected.includes(number);
         const isDisabled = selected.length > 9 && !isSelected;
 
         return (
@@ -18,7 +21,9 @@ export function NumbersCard() {
             value={number}
             isSelected={isSelected}
             isDisabled={isDisabled}
-            onClick={() => {}}
+            onClick={() => {
+              toggleNumber(number);
+            }}
           />
         );
       })}
