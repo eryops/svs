@@ -7,7 +7,7 @@ export function RowList() {
 
   return (
     <Card>
-      <Row numbers={numbers} />
+      <Row numbers={numbers} active />
     </Card>
   );
 }
