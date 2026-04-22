@@ -22,7 +22,7 @@ export function NumberButton({
         cursor-pointer
         border-2
         ${isSelected ? "bg-pink-400 border-pink-300" : "bg-pink-500"}
-        ${isDisabled ? "opacity-40 cursor-not-allowed" : "hover:bg-pink-200"}
+        ${isDisabled ? "opacity-40 cursor-not-allowed" : "hover:bg-pink-300"}
       `}
       aria-pressed={isSelected}
     >
