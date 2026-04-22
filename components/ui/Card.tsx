@@ -8,9 +8,7 @@ type CardProps = {
 export function Card({ children, className }: CardProps) {
   return (
     <div
-      className={`grid 
-        grid-cols-10 
-        gap-2 
+      className={`
         bg-mauve-900 
         rounded-lg 
         p-4 

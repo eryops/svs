@@ -11,7 +11,7 @@ export function NumbersCard() {
   const toggleNumber = useBoardStore((state) => state.toggleNumber);
 
   return (
-    <Card>
+    <Card className="grid grid-cols-10 gap-2 ">
       {numbers.map((number) => {
         const isSelected = selected.includes(number);
         const isDisabled = selected.length > 9 && !isSelected;

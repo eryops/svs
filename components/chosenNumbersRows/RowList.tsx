@@ -1,8 +1,13 @@
 import { useBoardStore } from "@/store/boardStore";
 import { Row } from "./Row";
+import { Card } from "../ui/Card";
 
 export function RowList() {
   const numbers = useBoardStore((state) => state.selectedNumbers);
 
-  return <Row numbers={numbers} />;
+  return (
+    <Card>
+      <Row numbers={numbers} />
+    </Card>
+  );
 }
