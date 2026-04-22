@@ -1,3 +1,4 @@
+import { GAME_CONFIG } from "@/config/gameConfig";
 import { create } from "zustand";
 
 type BoardState = {
@@ -23,8 +24,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         lockedNumbers: lockedNumbers.filter((num) => num !== number),
       });
     } else {
-      // Add the number to the selectedNumbers array if there are less than 10 selected numbers in sorted order
-      if (selectedNumbers.length < 10) {
+      // Add the number to the selectedNumbers array if there are less than MAX_NUMBERS_TO_SELECT selected numbers in sorted order
+      if (selectedNumbers.length < GAME_CONFIG.MAX_NUMBERS_TO_SELECT) {
         set({
           selectedNumbers: [...selectedNumbers, number].sort((a, b) => a - b),
           lockedNumbers: [...lockedNumbers, number].sort((a, b) => a - b),
@@ -35,11 +36,12 @@ export const useBoardStore = create<BoardState>((set, get) => ({
 
   randomizeNumbers: () => {
     const lockedNumbers = get().lockedNumbers;
-    const numbersToRandomize = 10 - lockedNumbers.length;
+    const numbersToRandomize =
+      GAME_CONFIG.MAX_NUMBERS_TO_SELECT - lockedNumbers.length;
 
     if (numbersToRandomize > 0) {
       const availableNumbers = Array.from(
-        { length: 50 },
+        { length: GAME_CONFIG.NUMBER_RANGE_TO_CHOOSE_FROM },
         (_, i) => i + 1,
       ).filter((number) => !lockedNumbers.includes(number));
 
