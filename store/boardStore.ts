@@ -1,17 +1,27 @@
 import { GAME_CONFIG } from "@/config/gameConfig";
 import { create } from "zustand";
 
+type SavedRow = {
+  selectedNumbers: number[];
+  lockedNumbers: number[];
+};
+
 type BoardState = {
   selectedNumbers: number[];
   lockedNumbers: number[]; // lockedNumbers are used to keep track of what numbers are manually selected by the user
   toggleNumber: (number: number) => void;
   randomizeNumbers: () => void;
   resetNumbersBoard: () => void;
+  rows: SavedRow[];
+  activeRowIndex: number;
+  addRow: () => void;
 };
 
 export const useBoardStore = create<BoardState>((set, get) => ({
   selectedNumbers: [],
   lockedNumbers: [],
+  rows: [{ selectedNumbers: [], lockedNumbers: [] }], // Initialize with one empty row
+  activeRowIndex: 0,
 
   toggleNumber: (number) => {
     const { selectedNumbers, lockedNumbers } = get();
@@ -61,4 +71,58 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   },
 
   resetNumbersBoard: () => set({ selectedNumbers: [], lockedNumbers: [] }),
+
+  // Adds the current row to the rows array and resets the selected and locked numbers for the new row.
+  addRow: () => {
+    const { rows } = get();
+
+    if (rows.length < GAME_CONFIG.MAX_NUMBERS_TO_SELECT) {
+      set({
+        rows: [...rows, { selectedNumbers: [], lockedNumbers: [] }],
+        selectedNumbers: [],
+        lockedNumbers: [],
+        activeRowIndex: rows.length, // Set the active row index to the newly added row
+      });
+    }
+  },
+
+  // Sets the active row index and updates the selected and locked numbers for the numbers board to match the selected row.
+  setActiveRow: (index: number) => {
+    const row = get().rows[index];
+
+    set({
+      selectedNumbers: row.selectedNumbers,
+      lockedNumbers: row.lockedNumbers,
+      activeRowIndex: index,
+    });
+  },
+
+  // Removes a row from the rows array but leaves one but resets the row if it is the last one. If the removed row is the active row, it sets the active row to the first row and updates the selected and locked numbers to match the first row.
+  removeRow: (index: number) => {
+    const { rows, activeRowIndex } = get();
+
+    if (rows.length > 1) {
+      const newRows = rows.filter((_, i) => i !== index);
+
+      set({
+        rows: newRows,
+        activeRowIndex: activeRowIndex === index ? 0 : activeRowIndex,
+        selectedNumbers:
+          activeRowIndex === index
+            ? newRows[0].selectedNumbers
+            : get().selectedNumbers,
+        lockedNumbers:
+          activeRowIndex === index
+            ? newRows[0].lockedNumbers
+            : get().lockedNumbers,
+      });
+    } else {
+      set({
+        rows: [{ selectedNumbers: [], lockedNumbers: [] }],
+        selectedNumbers: [],
+        lockedNumbers: [],
+        activeRowIndex: 0,
+      });
+    }
+  },
 }));
