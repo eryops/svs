@@ -7,21 +7,26 @@ type SavedRow = {
 };
 
 type BoardState = {
+  rows: SavedRow[];
+  activeRowIndex: number;
   selectedNumbers: number[];
   lockedNumbers: number[]; // lockedNumbers are used to keep track of what numbers are manually selected by the user
+
+  setActiveRow: (index: number) => void;
+  addRow: () => void;
+  removeRow: (index: number) => void;
+  syncActiveRow: () => void; // syncActiveRow is used to update the current active row with the selected and locked numbers when the user changes the active row or modifies the selected numbers.
+
   toggleNumber: (number: number) => void;
   randomizeNumbers: () => void;
   resetNumbersBoard: () => void;
-  rows: SavedRow[];
-  activeRowIndex: number;
-  addRow: () => void;
 };
 
 export const useBoardStore = create<BoardState>((set, get) => ({
-  selectedNumbers: [],
-  lockedNumbers: [],
   rows: [{ selectedNumbers: [], lockedNumbers: [] }], // Initialize with one empty row
   activeRowIndex: 0,
+  selectedNumbers: [],
+  lockedNumbers: [],
 
   toggleNumber: (number) => {
     const { selectedNumbers, lockedNumbers } = get();
@@ -42,6 +47,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         });
       }
     }
+
+    get().syncActiveRow(); // Sync the active row with the updated selected and locked numbers
   },
 
   randomizeNumbers: () => {
@@ -67,16 +74,42 @@ export const useBoardStore = create<BoardState>((set, get) => ({
           (a, b) => a - b,
         ),
       });
+      get().syncActiveRow(); // Sync the active row with the updated selected numbers
     }
   },
 
-  resetNumbersBoard: () => set({ selectedNumbers: [], lockedNumbers: [] }),
+  resetNumbersBoard: () => {
+    set({ selectedNumbers: [], lockedNumbers: [] });
+    get().syncActiveRow();
+  },
+
+  // Sets the active row index and updates the selected and locked numbers for the numbers board to match the selected row.
+  setActiveRow: (index: number) => {
+    const { rows, syncActiveRow } = get();
+
+    syncActiveRow(); // Sync the current active row with the selected and locked numbers before changing the active row
+    const row = rows[index];
+
+    set({
+      selectedNumbers: row.selectedNumbers,
+      lockedNumbers: row.lockedNumbers,
+      activeRowIndex: index,
+    });
+  },
+
+  // Sync the current active row with the selected and locked numbers.
+  syncActiveRow: () => {
+    const { rows, activeRowIndex, selectedNumbers, lockedNumbers } = get();
+    const newRows = [...rows];
+    newRows[activeRowIndex] = { selectedNumbers, lockedNumbers };
+    set({ rows: newRows });
+  },
 
   // Adds the current row to the rows array and resets the selected and locked numbers for the new row.
   addRow: () => {
     const { rows } = get();
 
-    if (rows.length < GAME_CONFIG.MAX_NUMBERS_TO_SELECT) {
+    if (rows.length < GAME_CONFIG.MAX_NUMBER_ROWS) {
       set({
         rows: [...rows, { selectedNumbers: [], lockedNumbers: [] }],
         selectedNumbers: [],
@@ -84,17 +117,6 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         activeRowIndex: rows.length, // Set the active row index to the newly added row
       });
     }
-  },
-
-  // Sets the active row index and updates the selected and locked numbers for the numbers board to match the selected row.
-  setActiveRow: (index: number) => {
-    const row = get().rows[index];
-
-    set({
-      selectedNumbers: row.selectedNumbers,
-      lockedNumbers: row.lockedNumbers,
-      activeRowIndex: index,
-    });
   },
 
   // Removes a row from the rows array but leaves one but resets the row if it is the last one. If the removed row is the active row, it sets the active row to the first row and updates the selected and locked numbers to match the first row.
@@ -124,5 +146,6 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         activeRowIndex: 0,
       });
     }
+    get().syncActiveRow();
   },
 }));
