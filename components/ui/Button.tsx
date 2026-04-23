@@ -3,6 +3,7 @@ type ButtonProps = {
   onClick: () => void;
   disabled?: boolean;
   className?: string;
+  rest?: React.ButtonHTMLAttributes<HTMLButtonElement>;
 };
 
 export function Button({
@@ -10,6 +11,7 @@ export function Button({
   onClick,
   disabled = false,
   className = "",
+  rest,
 }: ButtonProps) {
   return (
     <button
@@ -21,6 +23,7 @@ export function Button({
         bg-cyan-600 
         ${disabled ? "opacity-50 " : "cursor-pointer hover:bg-cyan-500"}
         ${className}`}
+      {...rest}
     >
       {children}
     </button>
