@@ -1,9 +1,10 @@
 type RowItemProps = {
   number: number | null; // Allow null for empty slots
-  className?: string; // Optional className for styling
+  className?: string;
+  correct?: boolean; // indicate if the number is correct (used for result checking)
 };
 
-export function RowItem({ number, className }: RowItemProps) {
+export function RowItem({ number, className, correct }: RowItemProps) {
   return (
     <div
       className={`flex items-center 
@@ -11,7 +12,7 @@ export function RowItem({ number, className }: RowItemProps) {
         text-black 
         w-10 h-10 
         rounded-lg 
-        ${number ? "bg-yellow-300" : "bg-yellow-200"}
+        ${correct ? "bg-green-500" : number ? "bg-yellow-300" : "bg-yellow-200"}
         ${className}`}
     >
       {number ?? ""}

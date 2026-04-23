@@ -15,6 +15,7 @@ export function RowList() {
           key={index}
           numbers={row.selectedNumbers}
           active={index === activeRowIndex}
+          correctNumbers={row.correctNumbers}
           onClick={() => setActiveRow(index)}
           onRemove={() => removeRow(index)}
         />

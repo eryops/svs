@@ -3,11 +3,18 @@ import { RowItem } from "./RowItem";
 type RowProps = {
   numbers: number[];
   active?: boolean;
+  correctNumbers?: number[]; // correctNumbers is used to indicate which numbers are correct when the results are checked
   onClick?: () => void;
   onRemove?: () => void;
 };
 
-export function Row({ numbers, active, onClick, onRemove }: RowProps) {
+export function Row({
+  numbers,
+  active,
+  correctNumbers,
+  onClick,
+  onRemove,
+}: RowProps) {
   const slots = Array.from({ length: 10 }, (_, i) => numbers[i] ?? null);
 
   return (
@@ -29,6 +36,7 @@ export function Row({ numbers, active, onClick, onRemove }: RowProps) {
           key={index}
           number={number}
           className={`${!active && "opacity-50"}`}
+          correct={correctNumbers?.includes(number)}
         />
       ))}
       {onRemove && (

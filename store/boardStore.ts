@@ -4,6 +4,7 @@ import { create } from "zustand";
 type SavedRow = {
   selectedNumbers: number[];
   lockedNumbers: number[];
+  correctNumbers?: number[]; // correctNumbers is used to store the correct numbers for each row when the results are checked
 };
 
 type BoardState = {
@@ -11,6 +12,9 @@ type BoardState = {
   activeRowIndex: number;
   selectedNumbers: number[];
   lockedNumbers: number[]; // lockedNumbers are used to keep track of what numbers are manually selected by the user
+
+  correctRow: number[]; // The correct row for the current game, generates when clicking the correctRow button and is used to compare with the selected items in each row
+  isCheckingResults: boolean; // when getting the results
 
   setActiveRow: (index: number) => void;
   addRow: () => void;
@@ -27,6 +31,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   activeRowIndex: 0,
   selectedNumbers: [],
   lockedNumbers: [],
+  correctRow: [],
+  isCheckingResults: false,
 
   toggleNumber: (number) => {
     const { selectedNumbers, lockedNumbers } = get();
