@@ -122,13 +122,13 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   // Removes a row from the rows array but leaves one but resets the row if it is the last one. If the removed row is the active row, it sets the active row to the first row and updates the selected and locked numbers to match the first row.
   removeRow: (index: number) => {
     const { rows, activeRowIndex } = get();
-
+    console.log("number of rows before removal:", rows.length);
     if (rows.length > 1) {
       const newRows = rows.filter((_, i) => i !== index);
 
       set({
         rows: newRows,
-        activeRowIndex: activeRowIndex === index ? 0 : activeRowIndex,
+        activeRowIndex: activeRowIndex === index ? 0 : activeRowIndex - 1, // If the active row is the removed row, set the active row index to 0, otherwise decrement it by 1 to account for the removed row
         selectedNumbers:
           activeRowIndex === index
             ? newRows[0].selectedNumbers
