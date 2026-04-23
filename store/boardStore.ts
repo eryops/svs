@@ -6,7 +6,7 @@ type BoardState = {
   lockedNumbers: number[]; // lockedNumbers are used to keep track of what numbers are manually selected by the user
   toggleNumber: (number: number) => void;
   randomizeNumbers: () => void;
-  resetNumbersCard: () => void;
+  resetNumbersBoard: () => void;
 };
 
 export const useBoardStore = create<BoardState>((set, get) => ({
@@ -57,5 +57,5 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     }
   },
 
-  resetNumbersCard: () => set({ selectedNumbers: [], lockedNumbers: [] }),
+  resetNumbersBoard: () => set({ selectedNumbers: [], lockedNumbers: [] }),
 }));

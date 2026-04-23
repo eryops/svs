@@ -5,7 +5,7 @@ import { NumberButton } from "./NumberButton";
 import { Card } from "../ui/Card";
 import { GAME_CONFIG } from "@/config/gameConfig";
 
-export function NumbersCard() {
+export function NumbersBoard() {
   const numbers = Array.from(
     { length: GAME_CONFIG.NUMBER_RANGE_TO_CHOOSE_FROM },
     (_, i) => i + 1,
