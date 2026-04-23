@@ -3,18 +3,20 @@
 import { NumbersBoard } from "@/components/board/NumbersBoard";
 import { RowList } from "@/components/chosenNumbersRows/RowList";
 import { Button } from "@/components/ui/Button";
-import { GAME_CONFIG } from "@/config/gameConfig";
 import { useBoardStore } from "@/store/boardStore";
+import { GAME_CONFIG } from "@/config/gameConfig";
 
 export default function GamePage() {
   const randomizeNumbers = useBoardStore((state) => state.randomizeNumbers);
   const resetNumbersBoard = useBoardStore((state) => state.resetNumbersBoard);
+
   const lockedFillsRow = useBoardStore(
     (state) => state.lockedNumbers.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT,
   );
   const selectedNumbersEmpty = useBoardStore(
     (state) => state.selectedNumbers.length === 0,
   );
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-mauve-800">
       <main>
