@@ -39,7 +39,7 @@ export function Row({
           correct={correctNumbers?.includes(number)}
         />
       ))}
-      {onRemove && (
+      {onRemove && !correctNumbers?.length && (
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -50,6 +50,11 @@ export function Row({
         >
           X
         </button>
+      )}
+      {correctNumbers?.length && (
+        <div className="text-green-500 font-bold flex items-center justify-center h-10">
+          {correctNumbers.length} rätt
+        </div>
       )}
     </div>
   );
