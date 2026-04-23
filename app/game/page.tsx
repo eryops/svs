@@ -5,6 +5,7 @@ import { RowList } from "@/components/chosenNumbersRows/RowList";
 import { Button } from "@/components/ui/Button";
 import { useBoardStore } from "@/store/boardStore";
 import { GAME_CONFIG } from "@/config/gameConfig";
+import { Card } from "@/components/ui/Card";
 
 export default function GamePage() {
   const randomizeNumbers = useBoardStore((state) => state.randomizeNumbers);
@@ -29,7 +30,11 @@ export default function GamePage() {
     <div className="min-h-screen flex items-center justify-center bg-mauve-800">
       <main>
         <div className="grid gap-5 grid-cols-2 text-cyan-500 min-w-3xs min-h-36">
-          <NumbersBoard />
+          {correctRow?.length !== GAME_CONFIG.MAX_NUMBERS_TO_SELECT ? (
+            <NumbersBoard />
+          ) : (
+            <Card>{`Rätt rad: ${correctRow.join(", ")}`}</Card>
+          )}
           <RowList />
         </div>
         <div className="flex pt-5 justify-between ml-4 mr-4">

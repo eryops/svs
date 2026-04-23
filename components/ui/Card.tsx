@@ -12,6 +12,7 @@ export function Card({ children, className }: CardProps) {
         bg-mauve-900 
         rounded-lg 
         p-4 
+        min-h-70
         ${className}`}
     >
       {children}
