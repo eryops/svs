@@ -30,20 +30,23 @@ export default function GamePage() {
     <div className="min-h-screen flex items-center justify-center bg-mauve-800">
       <main>
         <div className="grid gap-5 grid-cols-2 text-cyan-500 min-w-3xs min-h-36">
-          {correctRow?.length !== GAME_CONFIG.MAX_NUMBERS_TO_SELECT ? (
-            <NumbersBoard />
+          {correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
+          isCheckingResults ? (
+            <Card>{`Rätt rad: ${correctRow.length ? correctRow.join(", ") : "hämtas..."}`}</Card>
           ) : (
-            <Card>{`Rätt rad: ${correctRow.join(", ")}`}</Card>
+            <NumbersBoard />
           )}
           <RowList />
         </div>
+
         <div className="flex pt-5 justify-between ml-4 mr-4">
           <div className="flex gap-4">
             <Button
               onClick={randomizeNumbers}
               disabled={
                 lockedFillsRow ||
-                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT
+                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
+                isCheckingResults
               }
             >
               Slumpa
@@ -53,7 +56,8 @@ export default function GamePage() {
               onClick={resetNumbersBoard}
               disabled={
                 selectedNumbersEmpty ||
-                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT
+                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
+                isCheckingResults
               }
             >
               Rensa
@@ -77,16 +81,16 @@ export default function GamePage() {
                   correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
                   isCheckingResults
                 }
-                className={`${isCheckingResults ?? "animate-spin"}`}
               >
-                Rätta
+                {isCheckingResults ? "Rätter..." : "Rätta"}
               </Button>
             )}
             <Button
               onClick={addRow}
               disabled={
                 rowsMaxedOut ||
-                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT
+                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
+                isCheckingResults
               }
               className="ml-auto"
             >
