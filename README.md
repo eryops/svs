@@ -128,8 +128,9 @@ AI-verktyg (t.ex. Copilot, ChatGPT, Claude) får användas men bör dokumenteras
 
 Jag har inte gjort någora förändringar i hur man kör projektet men för att komma till spelet så måste man gå till [http://localhost:3000/Game](http://localhost:3000/Game)
 
+Det var ett kul och, för mig, lärorikt projekt. Det var en del klurigare delar och vissa saker var enklare än vad jag själv kanske tänkte mig från början.
 Jag har använt (och bråkat med) AI, framförallt copilot på datorn men sen har jag även githubs copilot i vs-code som automatiskt vill hjälpa till när man skriver (ibland inte så hjälpsam dock...)
-Jag la lite mer tid än vad som stod i informationen men jag ville ta tillfället i akt och lära mig lite mer när jag ändå gjorde projektet. Tänkandet skiljer sig lite från Vue och vissa saker som är förbjudna i Vue är så man gör i React och tvärt om. Men mycket kändes bekant från när jag jobbat med React tidigare och copilot i VS code hjälpte ju lite med viss syntax så det var albsolut en stor hjälp.
+Jag la lite mer tid än vad som stod i informationen men jag ville ta tillfället i akt och lära mig lite mer när jag ändå gjorde projektet och kolla lite mer på vad som anses vara best practice i React. Tänkandet skiljer sig lite från Vue och vissa saker som är förbjudna i Vue är så man gör i React och tvärt om. Men mycket kändes bekant från när jag jobbat med React tidigare och copilot i VS code hjälpte ju lite med viss syntax så det var albsolut en stor hjälp.
 
 ### Vad gick bra?
 
@@ -142,12 +143,14 @@ Det känns ändå som den blev okej tillslut.
 
 ### Vad var den största utmaningen?
 
-Att lägga till och ta bort rader på ett vettigt och inte överjobbat sätt. AI var halvbra som hjälpmedel här, den ville att jag skulle göra lite väl avnacerade lösningar men jag hittade sen ett sätt som jag tyckte funkade bra.
+Att lägga till och ta bort rader på ett vettigt och inte överjobbat sätt. AI var halvbra som hjälpmedel här, den ville att jag skulle göra lite väl avnacerade lösningar men jag hittade sen ett sätt som jag tyckte funkade bra och som är tydligt.
 
 ### Vad skulle du göra om du hade mer tid?
 
-Jag skulle nog framförallt slica upp storen för den känns som den blev väldigt stor. Jag skulle nog också delat upp Game Page lite mer och snyggat till saker mer, kanske fler UI-komponenter. Och jag skulle absolut lagt till tester, mitt mål var att göra det men tiden drog iväg så kändes svårt att hinna med. Jag är egentligen van att köra testdirvet men kände att det kanske var andra saker jag ville prioritera just nu.
+Jag skulle nog framförallt slica upp storen för den känns som den blev väldigt stor. Jag skulle nog också delat upp Game Page lite mer och snyggat till saker mer. Och jag skulle absolut lagt till tester, mitt mål var att göra det men tiden drog iväg så kändes svårt att hinna med. Jag är egentligen van att köra testdirvet men kände att det kanske var andra saker jag ville prioritera just nu.
+Det är några knappar som borde inaktiveras vid olika tillfällen och ta bort-knappen borde tas bort även för rader där det inte är några rätt alls men jag kände att jag måste dra gränsen någonstans för att inte sitta lika länge till.
+Jag försökte tänkte på tillgänglighet men det finns förbättringar som kan göras där också.
 
 ### Skulle du gjort något annorlunda om du fick börja om?
 
-Nu när jag satt mig in lite mer i hur storen funkar i React så hade jag förmodligen lagt mer tid på den från start och utgått där ifrån. Jag är van att i stort sätt bara använda storen till data som används överallt så som behörighet och användar-relaterade saker.
+Nu när jag satt mig in lite mer i hur storen funkar i React så hade jag förmodligen lagt mer tid på den från start och utgått där ifrån. Det känns som ett bra sätt att se hur projektet bör byggas redan från start.
