@@ -40,15 +40,18 @@ export const useBoardStore = create<BoardState>((set, get) => ({
       GAME_CONFIG.MAX_NUMBERS_TO_SELECT - lockedNumbers.length;
 
     if (numbersToRandomize > 0) {
+      // Create an array of available numbers that are not locked
       const availableNumbers = Array.from(
         { length: GAME_CONFIG.NUMBER_RANGE_TO_CHOOSE_FROM },
         (_, i) => i + 1,
       ).filter((number) => !lockedNumbers.includes(number));
 
+      // Shuffle the available numbers and take the first 'numbersToRandomize' numbers
       const randomNumbers = availableNumbers
         .sort(() => Math.random() - 0.5)
         .slice(0, numbersToRandomize);
 
+      // Update the selectedNumbers with the locked numbers and the newly randomized numbers, sorted in order
       set({
         selectedNumbers: [...lockedNumbers, ...randomNumbers].sort(
           (a, b) => a - b,
