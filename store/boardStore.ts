@@ -25,7 +25,7 @@ type BoardState = {
   randomizeNumbers: () => void;
   resetNumbersBoard: () => void;
 
-  checkResults: () => void;
+  getCorrectRow: () => void;
 
   resetGame: () => void;
 };
@@ -160,7 +160,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   },
 
   // Mocks an api call and sets a correct row that are randomly generated and then compares it with rows that have MAX_NUMBERS_TO_SELECT numbers selected
-  checkResults: async () => {
+  getCorrectRow: async () => {
     const { rows } = get();
 
     set({ isCheckingResults: true });

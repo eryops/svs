@@ -1,9 +1,11 @@
+import { GAME_CONFIG } from "@/config/gameConfig";
 import { RowItem } from "./RowItem";
 
 type RowProps = {
   numbers: number[];
   active?: boolean;
   correctNumbers?: number[]; // correctNumbers is used to indicate which numbers are correct when the results are checked
+  hasCorrectNumbers?: boolean;
   onClick?: () => void;
   onRemove?: () => void;
 };
@@ -15,7 +17,10 @@ export function Row({
   onClick,
   onRemove,
 }: RowProps) {
-  const slots = Array.from({ length: 10 }, (_, i) => numbers[i] ?? null);
+  const slots = Array.from(
+    { length: GAME_CONFIG.MAX_NUMBERS_TO_SELECT },
+    (_, i) => numbers[i] ?? null,
+  );
 
   return (
     <div
@@ -45,17 +50,24 @@ export function Row({
             e.stopPropagation();
             onRemove();
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              onRemove();
+            }
+          }}
           className="text-red-500 hover:text-red-700 transition-colors rounded-full w-10 h-10 flex items-center justify-center cursor-pointer"
           aria-label="Ta bort rad"
         >
           X
         </button>
       )}
-      {correctNumbers?.length && (
+      {correctNumbers?.length ? (
         <div className="text-green-500 font-bold flex items-center justify-center h-10">
           {correctNumbers.length} rätt
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

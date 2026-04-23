@@ -11,9 +11,10 @@ export default function GamePage() {
   const randomizeNumbers = useBoardStore((state) => state.randomizeNumbers);
   const resetNumbersBoard = useBoardStore((state) => state.resetNumbersBoard);
   const addRow = useBoardStore((state) => state.addRow);
-  const checkResults = useBoardStore((state) => state.checkResults);
+  const getCorrectRow = useBoardStore((state) => state.getCorrectRow);
   const resetGame = useBoardStore((state) => state.resetGame);
 
+  const numberOfRows = useBoardStore((state) => state.rows.length);
   const lockedFillsRow = useBoardStore(
     (state) => state.lockedNumbers.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT,
   );
@@ -75,9 +76,8 @@ export default function GamePage() {
               </Button>
             ) : (
               <Button
-                onClick={checkResults}
+                onClick={getCorrectRow}
                 disabled={
-                  selectedNumbersEmpty ||
                   correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
                   isCheckingResults
                 }
@@ -90,7 +90,8 @@ export default function GamePage() {
               disabled={
                 rowsMaxedOut ||
                 correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
-                isCheckingResults
+                isCheckingResults ||
+                numberOfRows === GAME_CONFIG.MAX_NUMBER_ROWS
               }
               className="ml-auto"
             >
