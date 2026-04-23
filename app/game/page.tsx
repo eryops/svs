@@ -10,6 +10,8 @@ export default function GamePage() {
   const randomizeNumbers = useBoardStore((state) => state.randomizeNumbers);
   const resetNumbersBoard = useBoardStore((state) => state.resetNumbersBoard);
   const addRow = useBoardStore((state) => state.addRow);
+  const checkResults = useBoardStore((state) => state.checkResults);
+  const resetGame = useBoardStore((state) => state.resetGame);
 
   const lockedFillsRow = useBoardStore(
     (state) => state.lockedNumbers.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT,
@@ -20,6 +22,8 @@ export default function GamePage() {
   const rowsMaxedOut = useBoardStore(
     (state) => state.rows.length >= GAME_CONFIG.MAX_NUMBERS_TO_SELECT,
   );
+  const isCheckingResults = useBoardStore((state) => state.isCheckingResults);
+  const correctRow = useBoardStore((state) => state.correctRow);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-mauve-800">
@@ -28,16 +32,62 @@ export default function GamePage() {
           <NumbersBoard />
           <RowList />
         </div>
-        <div className="flex pt-5 pl-4 gap-4">
-          <Button onClick={randomizeNumbers} disabled={lockedFillsRow}>
-            Slumpa
-          </Button>
-          <Button onClick={resetNumbersBoard} disabled={selectedNumbersEmpty}>
-            Rensa
-          </Button>
-          <Button onClick={addRow} disabled={rowsMaxedOut} className="ml-auto">
-            Lägg till rad
-          </Button>
+        <div className="flex pt-5 justify-between ml-4 mr-4">
+          <div className="flex gap-4">
+            <Button
+              onClick={randomizeNumbers}
+              disabled={
+                lockedFillsRow ||
+                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT
+              }
+            >
+              Slumpa
+            </Button>
+
+            <Button
+              onClick={resetNumbersBoard}
+              disabled={
+                selectedNumbersEmpty ||
+                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT
+              }
+            >
+              Rensa
+            </Button>
+          </div>
+
+          <div className="flex gap-4">
+            {/* If we have corrected the row we can restart the game, if not we can check the results */}
+            {correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ? (
+              <Button
+                onClick={resetGame}
+                className={`${isCheckingResults ?? "animate-spin"}`}
+              >
+                Spela igen
+              </Button>
+            ) : (
+              <Button
+                onClick={checkResults}
+                disabled={
+                  selectedNumbersEmpty ||
+                  correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
+                  isCheckingResults
+                }
+                className={`${isCheckingResults ?? "animate-spin"}`}
+              >
+                Rätta
+              </Button>
+            )}
+            <Button
+              onClick={addRow}
+              disabled={
+                rowsMaxedOut ||
+                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT
+              }
+              className="ml-auto"
+            >
+              Lägg till rad
+            </Button>
+          </div>
         </div>
       </main>
     </div>

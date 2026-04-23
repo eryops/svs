@@ -24,6 +24,10 @@ type BoardState = {
   toggleNumber: (number: number) => void;
   randomizeNumbers: () => void;
   resetNumbersBoard: () => void;
+
+  checkResults: () => void;
+
+  resetGame: () => void;
 };
 
 export const useBoardStore = create<BoardState>((set, get) => ({
@@ -153,5 +157,44 @@ export const useBoardStore = create<BoardState>((set, get) => ({
       });
     }
     get().syncActiveRow();
+  },
+
+  // Mocks an api call and sets a correct row that are randomly generated and then compares it with rows that have MAX_NUMBERS_TO_SELECT numbers selected
+  checkResults: async () => {
+    const { rows } = get();
+
+    set({ isCheckingResults: true });
+
+    // Simulate an API call delay
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+
+    // Generate a random correct row with MAX_NUMBERS_TO_SELECT numbers between 1 and NUMBER_RANGE_TO_CHOOSE_FROM, sorted in order
+    const correctRow = Array.from(
+      { length: GAME_CONFIG.MAX_NUMBERS_TO_SELECT },
+      () =>
+        Math.floor(Math.random() * GAME_CONFIG.NUMBER_RANGE_TO_CHOOSE_FROM) + 1,
+    ).sort((a, b) => a - b);
+
+    // Update each row with there correct numbers
+    const newRows = rows.map((row) => {
+      const correctNumbers = row.selectedNumbers.filter((number) =>
+        correctRow.includes(number),
+      );
+      return { ...row, correctNumbers };
+    });
+
+    // Update the correctRow in the state
+    set({ correctRow, isCheckingResults: false, rows: newRows });
+  },
+
+  resetGame: () => {
+    set({
+      rows: [{ selectedNumbers: [], lockedNumbers: [] }],
+      activeRowIndex: 0,
+      selectedNumbers: [],
+      lockedNumbers: [],
+      correctRow: [],
+      isCheckingResults: false,
+    });
   },
 }));
