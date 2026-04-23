@@ -3,11 +3,22 @@ import { Row } from "./Row";
 import { Card } from "../ui/Card";
 
 export function RowList() {
-  const numbers = useBoardStore((state) => state.selectedNumbers);
+  const rows = useBoardStore((state) => state.rows);
+  const activeRowIndex = useBoardStore((state) => state.activeRowIndex);
+  const setActiveRow = useBoardStore((state) => state.setActiveRow);
+  const removeRow = useBoardStore((state) => state.removeRow);
 
   return (
     <Card>
-      <Row numbers={numbers} active />
+      {rows.map((row, index) => (
+        <Row
+          key={index}
+          numbers={row.selectedNumbers}
+          active={index === activeRowIndex}
+          onClick={() => setActiveRow(index)}
+          onRemove={() => removeRow(index)}
+        />
+      ))}
     </Card>
   );
 }

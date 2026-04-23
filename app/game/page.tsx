@@ -9,12 +9,16 @@ import { GAME_CONFIG } from "@/config/gameConfig";
 export default function GamePage() {
   const randomizeNumbers = useBoardStore((state) => state.randomizeNumbers);
   const resetNumbersBoard = useBoardStore((state) => state.resetNumbersBoard);
+  const addRow = useBoardStore((state) => state.addRow);
 
   const lockedFillsRow = useBoardStore(
     (state) => state.lockedNumbers.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT,
   );
   const selectedNumbersEmpty = useBoardStore(
     (state) => state.selectedNumbers.length === 0,
+  );
+  const rowsMaxedOut = useBoardStore(
+    (state) => state.rows.length >= GAME_CONFIG.MAX_NUMBERS_TO_SELECT,
   );
 
   return (
@@ -30,6 +34,9 @@ export default function GamePage() {
           </Button>
           <Button onClick={resetNumbersBoard} disabled={selectedNumbersEmpty}>
             Rensa
+          </Button>
+          <Button onClick={addRow} disabled={rowsMaxedOut} className="ml-auto">
+            Lägg till rad
           </Button>
         </div>
       </main>
