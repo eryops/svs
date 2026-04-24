@@ -11,14 +11,15 @@ export function RowList() {
   return (
     <Card>
       {rows.map((row, index) => (
-        <Row
-          key={index}
-          numbers={row.selectedNumbers}
-          active={index === activeRowIndex}
-          correctNumbers={row.correctNumbers}
-          onClick={() => setActiveRow(index)}
-          onRemove={() => removeRow(index)}
-        />
+        <div key={index} data-testid={`row-list--row-${index}`}>
+          <Row
+            numbers={row.selectedNumbers}
+            active={index === activeRowIndex}
+            correctNumbers={row.correctNumbers}
+            onClick={() => setActiveRow(index)}
+            onRemove={() => removeRow(index)}
+          />
+        </div>
       ))}
     </Card>
   );

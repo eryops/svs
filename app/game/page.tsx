@@ -33,11 +33,17 @@ export default function GamePage() {
         <div className="grid gap-5 grid-cols-2 text-cyan-500 min-w-3xs min-h-36">
           {correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
           isCheckingResults ? (
-            <Card>{`Rätt rad: ${correctRow.length ? correctRow.join(", ") : "hämtas..."}`}</Card>
+            <div data-testid="game-page--correct-row">
+              <Card>
+                {`Rätt rad: ${correctRow.length ? correctRow.join(", ") : "hämtas..."}`}
+              </Card>
+            </div>
           ) : (
-            <NumbersBoard />
+            <div data-testid="game-page--numbers-board">
+              <NumbersBoard />
+            </div>
           )}
-          <RowList />
+          <RowList data-testid="game-page--row-list" />
         </div>
 
         <div className="flex pt-5 justify-between ml-4 mr-4">
@@ -49,6 +55,7 @@ export default function GamePage() {
                 correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
                 isCheckingResults
               }
+              data-testid="game-page--randomize-button"
             >
               Slumpa
             </Button>
@@ -81,6 +88,7 @@ export default function GamePage() {
                   correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
                   isCheckingResults
                 }
+                data-testid="game-page--check-results-button"
               >
                 {isCheckingResults ? "Rätter..." : "Rätta"}
               </Button>
@@ -93,6 +101,7 @@ export default function GamePage() {
                 isCheckingResults ||
                 numberOfRows === GAME_CONFIG.MAX_NUMBER_ROWS
               }
+              data-testid="game-page--add-row-button"
               className="ml-auto"
             >
               Lägg till rad

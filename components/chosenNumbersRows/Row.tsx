@@ -59,6 +59,7 @@ export function Row({
           }}
           className="text-red-500 hover:text-red-700 transition-colors rounded-full w-10 h-10 flex items-center justify-center cursor-pointer"
           aria-label="Ta bort rad"
+          data-testid="row-remove-button"
         >
           X
         </button>
