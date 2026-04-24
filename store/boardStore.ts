@@ -13,13 +13,13 @@ type BoardState = {
   selectedNumbers: number[];
   lockedNumbers: number[]; // lockedNumbers are used to keep track of what numbers are manually selected by the user
 
-  correctRow: number[]; // The correct row for the current game, generates when clicking the correctRow button and is used to compare with the selected items in each row
-  isCheckingResults: boolean; // when getting the results
+  correctRow: number[]; // The correct row for the current game after checking the result
+  isCheckingResults: boolean;
 
   setActiveRow: (index: number) => void;
   addRow: () => void;
   removeRow: (index: number) => void;
-  syncActiveRow: () => void; // syncActiveRow is used to update the current active row with the selected and locked numbers when the user changes the active row or modifies the selected numbers.
+  syncActiveRow: () => void; // syncActiveRow is used to update the current active row with the right numbers
 
   toggleNumber: (number: number) => void;
   randomizeNumbers: () => void;
@@ -78,7 +78,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         .sort(() => Math.random() - 0.5)
         .slice(0, numbersToRandomize);
 
-      // Update the selectedNumbers with the locked numbers and the newly randomized numbers, sorted in order
+      // Update the selectedNumbers with the newly randomized numbers, sorted in order
       set({
         selectedNumbers: [...lockedNumbers, ...randomNumbers].sort(
           (a, b) => a - b,
@@ -115,7 +115,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     set({ rows: newRows });
   },
 
-  // Adds the current row to the rows array and resets the selected and locked numbers for the new row.
+  // Adds a new row to the rows array if there are less than MAX_NUMBER_ROWS rows and sets the active row index to the newly added row.
+  // Resets the selected and locked numbers to empty arrays for the new row.
   addRow: () => {
     const { rows } = get();
 
@@ -129,7 +130,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     }
   },
 
-  // Removes a row from the rows array but leaves one but resets the row if it is the last one. If the removed row is the active row, it sets the active row to the first row and updates the selected and locked numbers to match the first row.
+  // Removes a row from the rows array but leaves one but resets the row if it is the last one.
   removeRow: (index: number) => {
     const { rows, activeRowIndex } = get();
     console.log("number of rows before removal:", rows.length);
