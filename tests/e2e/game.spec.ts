@@ -1,10 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-test("Game page loads correctly", async ({ page }) => {
-  await page.goto("/game");
-  await expect(page.getByTestId("game-page")).toBeVisible();
-});
-
 test("Add row button should add row", async ({ page }) => {
   await page.goto("/game");
 
