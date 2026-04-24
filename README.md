@@ -126,31 +126,30 @@ AI-verktyg (t.ex. Copilot, ChatGPT, Claude) får användas men bör dokumenteras
 
 ## Mina anteckningar
 
-Jag har inte gjort någora förändringar i hur man kör projektet men för att komma till spelet så måste man gå till [http://localhost:3000/Game](http://localhost:3000/Game)
+Jag har inte gjort någora förändringar i hur man kör projektet men för att komma till spelet så måste man gå till [http://localhost:3000/Game](http://localhost:3000/Game). Jag la till playwrigt-tester och de körs när dev är igång med hjälp av npm run test.
 
 Det var ett kul och, för mig, lärorikt projekt. Det var en del klurigare delar och vissa saker var enklare än vad jag själv kanske tänkte mig från början.
-Jag har använt (och bråkat med) AI, framförallt copilot på datorn men sen har jag även githubs copilot i vs-code som automatiskt vill hjälpa till när man skriver (ibland inte så hjälpsam dock...)
-Jag la lite mer tid än vad som stod i informationen men jag ville ta tillfället i akt och lära mig lite mer när jag ändå gjorde projektet och kolla lite mer på vad som anses vara best practice i React. Tänkandet skiljer sig lite från Vue och vissa saker som är förbjudna i Vue är så man gör i React och tvärt om. Men mycket kändes bekant från när jag jobbat med React tidigare och copilot i VS code hjälpte ju lite med viss syntax så det var albsolut en stor hjälp.
+Jag har använt (och bråkat med) AI, både microsofts copilot på datorn och githubs copilot i vs-code som automatiskt vill hjälpa till när man skriver (ibland inte så hjälpsam dock...)
+Jag la lite mer tid än vad som stod i uppgiften för jag ville ta tillfället i akt och lära mig lite mer när jag ändå gjorde projektet och kolla lite mer på vad som anses vara best practice i React. Tänkandet skiljer sig lite från Vue och vissa saker som är förbjudna i Vue är hur man gör saker i React och tvärt om. Men mycket kändes bekant från när jag jobbat med React tidigare och copilot i VS code hjälpte ju lite med viss syntax.
 
 ### Vad gick bra?
 
-Jag är nöjd med att jag fick ihop en så användbar lösning som jag fick, det var ju trots allt ett tag sedan jag jobbade med React. Jag tycker att mycket av kodstrukturen ändå kanns bra och överskådlig (finns förbättringspotesional, absolut) men jag tror det ändå är ganska lätt för någon annan att ta vid och vidareutveckla appen.
+Jag är nöjd med att jag fick ihop en så användbar lösning som jag fick, det var ju trots allt ett tag sedan jag jobbade med React. Jag tycker att mycket av kodstrukturen ändå kanns bra och överskådlig (finns förbättringspotesional, absolut) men jag tror det ändå är ganska lätt för någon annan att ta vid och vidareutveckla appen. Eller för mig själv att göra det.
 
 ### Vad gick mindre bra?
 
-Jag tog hjälp av AI, framförallt för att komma igång då det var ett tag sedan jag jobbade med React och jag har inte jobbat jättemycket med store i React. Detta gjorde dock så storen blev feltänkt och jag fick koda om en del. Man använder så klart store i Vue också men inte lika mycket som i React (vanligvis iaf) då det inte behövs på samma sätt.
-Det känns ändå som den blev okej tillslut.
+Det var lite bråkigt för mig med storen, i Vue används den inte i samma utsträckning som i React då det inte "behövs" på samma sätt. Jag är van att mest använda den för tillexempel behörighet och användardata. Plus att storen jag jobbat med i vue nog är lite mer Redux än zustand. När jag väl kom in i det så känns zustand ändå ganska straightforward. Anledningen att jag anser att detta gick mindre bra var för att jag tog en del hjälp av AI här och då blev storen inte så bra från början och jag fick göra om en del när jag kom till att lägga till flera rader och hur man skulle hantera nummrena iom detta. Jag tror att lösningen till slut ändå blev ganska bra.
 
 ### Vad var den största utmaningen?
 
-Att lägga till och ta bort rader på ett vettigt och inte överjobbat sätt. AI var halvbra som hjälpmedel här, den ville att jag skulle göra lite väl avnacerade lösningar men jag hittade sen ett sätt som jag tyckte funkade bra och som är tydligt.
+Att lägga till och ta bort rader på ett vettigt och inte överjobbat sätt. AI var halvbra som hjälpmedel här, den ville att jag skulle göra lite väl avnacerade lösningar men jag hittade sen ett sätt som jag tyckte funkade bra och som är tydligt. Jag tror att jag kanske tänkte i för krångliga banor från början.
 
 ### Vad skulle du göra om du hade mer tid?
 
-Jag skulle nog framförallt slica upp storen för den känns som den blev väldigt stor. Jag skulle nog också delat upp Game Page lite mer och snyggat till saker mer. Och jag skulle absolut lagt till tester, mitt mål var att göra det men tiden drog iväg så kändes svårt att hinna med. Jag är egentligen van att köra testdirvet men kände att det kanske var andra saker jag ville prioritera just nu.
-Det är några knappar som borde inaktiveras vid olika tillfällen och ta bort-knappen borde tas bort även för rader där det inte är några rätt alls men jag kände att jag måste dra gränsen någonstans för att inte sitta lika länge till.
-Jag försökte tänkte på tillgänglighet men det finns förbättringar som kan göras där också.
+Mer tester, nu la jag till väldigt enkla tester i Playwright för det inte skulle dra ut så mycket på tiden så fler playwright-tester och några kompleterande unit-tester. Jag skulle nog även splitta upp storen och förfina Page:en lite, den känns lite stor och rörig. Skulle dela upp den i ett par komponenter till tror jag.
+Sen är den ju inte så vacker så där skulle jag fixa till mer. Några knappar inte disablas när de borde, vilket jag också skulle fixat. Man kanske tex inte ska kunna rätta en rad om det inte finns något att rätta.
+Sen hade jag även sett över tillgängligheten, jag tror den är relativt bra för jag använde rätt semantik så mycket jag kunde och försökte fixa det där jag inte kunde göra det. Jag la dock inte någon större tid på detta så jag har förmodligen missat något.
 
 ### Skulle du gjort något annorlunda om du fick börja om?
 
-Nu när jag satt mig in lite mer i hur storen funkar i React så hade jag förmodligen lagt mer tid på den från start och utgått där ifrån. Det känns som ett bra sätt att se hur projektet bör byggas redan från start.
+Det hade jag nog aboslut, jag tänker framförallt när det gäller storen, jag hade forfarnde valt zustand men jag hade tänkt igenom det där med raderna redan från start. Jag förlitade mig lite för mycket på AI just där då jag ville komma igång snabbt. Nu har jag lite mer koll känner jag själv så jag hade kunnat komma igång på ett helt annat sätt nu utan AI. Sen finns det alltid småsaker som man tänker att man kunnat gjort bättre/annorlunda. Jag hade ju gärna fått in lite mer tester men jag valde att prioritera att få till en så färdig produkt som möjligt på de timmarna jag hade på mig.
