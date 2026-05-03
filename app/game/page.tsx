@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { useBoardStore } from "@/store/boardStore";
 import { GAME_CONFIG } from "@/config/gameConfig";
 import { Card } from "@/components/ui/Card";
+import { useGameStateStore } from "@/store/gameState";
 
 export default function GamePage() {
   const randomizeNumbers = useBoardStore((state) => state.randomizeNumbers);
@@ -24,15 +25,15 @@ export default function GamePage() {
   const rowsMaxedOut = useBoardStore(
     (state) => state.rows.length >= GAME_CONFIG.MAX_NUMBERS_TO_SELECT,
   );
-  const isCheckingResults = useBoardStore((state) => state.isCheckingResults);
   const correctRow = useBoardStore((state) => state.correctRow);
+
+  const gameState = useGameStateStore((state) => state.gameState);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-mauve-800">
       <main>
         <div className="grid gap-5 grid-cols-2 text-cyan-500 min-w-3xs min-h-36">
-          {correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
-          isCheckingResults ? (
+          {gameState === "checking" || gameState === "showingResults" ? (
             <div data-testid="game-page--correct-row">
               <Card>
                 {`Rätt rad: ${correctRow.length ? correctRow.join(", ") : "hämtas..."}`}
@@ -52,8 +53,8 @@ export default function GamePage() {
               onClick={randomizeNumbers}
               disabled={
                 lockedFillsRow ||
-                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
-                isCheckingResults
+                gameState === "checking" ||
+                gameState === "showingResults"
               }
               data-testid="game-page--randomize-button"
             >
@@ -64,8 +65,8 @@ export default function GamePage() {
               onClick={resetNumbersBoard}
               disabled={
                 selectedNumbersEmpty ||
-                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
-                isCheckingResults
+                gameState === "showingResults" ||
+                gameState === "checking"
               }
             >
               Rensa
@@ -74,32 +75,24 @@ export default function GamePage() {
 
           <div className="flex gap-4">
             {/* If we have corrected the row we can restart the game, if not we can check the results */}
-            {correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ? (
-              <Button
-                onClick={resetGame}
-                className={`${isCheckingResults ?? "animate-spin"}`}
-              >
-                Spela igen
-              </Button>
+            {gameState === "showingResults" ? (
+              <Button onClick={resetGame}>Spela igen</Button>
             ) : (
               <Button
                 onClick={getCorrectRow}
-                disabled={
-                  correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
-                  isCheckingResults
-                }
+                disabled={gameState === "checking"}
                 data-testid="game-page--check-results-button"
               >
-                {isCheckingResults ? "Rätter..." : "Rätta"}
+                {gameState === "checking" ? "Rätter..." : "Rätta"}
               </Button>
             )}
             <Button
               onClick={addRow}
               disabled={
                 rowsMaxedOut ||
-                correctRow.length === GAME_CONFIG.MAX_NUMBERS_TO_SELECT ||
-                isCheckingResults ||
-                numberOfRows === GAME_CONFIG.MAX_NUMBER_ROWS
+                gameState === "checking" ||
+                numberOfRows === GAME_CONFIG.MAX_NUMBER_ROWS ||
+                gameState === "showingResults"
               }
               data-testid="game-page--add-row-button"
               className="ml-auto"
