@@ -1,5 +1,6 @@
 import { GAME_CONFIG } from "@/config/gameConfig";
 import { create } from "zustand";
+import { useGameStateStore } from "./gameState";
 
 type SavedRow = {
   selectedNumbers: number[];
@@ -14,7 +15,6 @@ type BoardState = {
   lockedNumbers: number[]; // lockedNumbers are used to keep track of what numbers are manually selected by the user
 
   correctRow: number[]; // The correct row for the current game after checking the result
-  isCheckingResults: boolean;
 
   setActiveRow: (index: number) => void;
   addRow: () => void;
@@ -36,7 +36,6 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   selectedNumbers: [],
   lockedNumbers: [],
   correctRow: [],
-  isCheckingResults: false,
 
   toggleNumber: (number) => {
     const { selectedNumbers, lockedNumbers } = get();
@@ -91,6 +90,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   resetNumbersBoard: () => {
     set({ selectedNumbers: [], lockedNumbers: [] });
     get().syncActiveRow();
+    useGameStateStore.setState({ gameState: "selecting" }); // Reset the game state to "selecting" when the numbers board is reset
   },
 
   // Sets the active row index and updates the selected and locked numbers for the numbers board to match the selected row.
@@ -133,7 +133,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   // Removes a row from the rows array but leaves one but resets the row if it is the last one.
   removeRow: (index: number) => {
     const { rows, activeRowIndex } = get();
-    console.log("number of rows before removal:", rows.length);
+
     if (rows.length > 1) {
       const newRows = rows.filter((_, i) => i !== index);
 
@@ -164,7 +164,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   getCorrectRow: async () => {
     const { rows } = get();
 
-    set({ isCheckingResults: true });
+    useGameStateStore.setState({ gameState: "checking" }); // Set the game state to "checking" when the results are being checked
 
     // Simulate an API call delay
     await new Promise((resolve) => setTimeout(resolve, 5000));
@@ -185,7 +185,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     });
 
     // Update the correctRow in the state
-    set({ correctRow, isCheckingResults: false, rows: newRows });
+    set({ correctRow, rows: newRows });
+    useGameStateStore.setState({ gameState: "showingResults" }); // Set the game state to "showingResults" when the results are displayed
   },
 
   resetGame: () => {
@@ -195,7 +196,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
       selectedNumbers: [],
       lockedNumbers: [],
       correctRow: [],
-      isCheckingResults: false,
     });
+    useGameStateStore.setState({ gameState: "selecting" }); // Reset the game state to "selecting" when the game is reset
   },
 }));
